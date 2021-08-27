@@ -42,5 +42,9 @@
         \App\Console\Commands\PostCommand::class
     ];
 ```
+> run command
+```
+php artisan post:delete --id=53
+```
 
 
