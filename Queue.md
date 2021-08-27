@@ -18,9 +18,9 @@ composer require predis
 ```
 
 ### define what should be queueable
+
 > you can create a job to run the queues
-```
-``
+
 > you can add ShouldQueue interface to listeners 
 ```
 class CarListener  implements ShouldQueue
@@ -51,12 +51,11 @@ php artisan queue:table
 php artisan migrate
 ```
 
-### delay queue
-```
- add chain function to dispatch to delay and now()->addMinutes(2)
-```
+
 
 ### tips:
+
+- add chain function to dispatch to delay and `now()->addMinutes(2)`
 - any new changes queue:restart because we running it as daemon
 - `php artisan help queue:work (--timout and --tries)`
 - after fixing the issue you can run queue:retry
