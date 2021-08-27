@@ -1,7 +1,9 @@
 ### define sync connetion 
 > .env
 ```
-QUEUE_CONNECTION=sync
+QUEUE_CONNECTION=database
+// or 
+QUEUE_CONNECTION=redis 
 
 REDIS_CLIENT=predis
 
@@ -11,17 +13,38 @@ REDIS_CLIENT=predis
  'Redis' => Illuminate\Support\Facades\Redis::class,
 ```
 
-> redis
 ```
 composer require predis
 ```
+
+### define what should be queueable
+> you can create a job to run the queues
+```
+``
+> you can add ShouldQueue interface to listeners 
+```
+class CarListener  implements ShouldQueue
+// or email
+class CarEmail extends Mailable implements ShouldQueue
+```
+> you can dispatch a job anywhere
+```
+Route::get('/dispatch', function (){
+   dispatch( function (){
+      logger('job dispatched');
+    // or use a job class 
+   });
+});
+```
+
 ### now dispatch doesnt work instantly (we need worker to process the job)
+
 ```
 php artisan queue:work
 
 ```
 
-### create table
+### create table if you are using database connection
 
 ```
 php artisan queue:table
