@@ -67,3 +67,7 @@ $this->events->dispatch('basket.stored', $payload )
       //  dd(unserialize($event->content));
     }
 ```
+
+### new way for event discovery
+- when `make:event Bar` then `make:listener Foo -e Bar` you can add to EventServiceProvider method `ShouldDiscoverEvents` and return true instead of registering your events in the $events array
+
