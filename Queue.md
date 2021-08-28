@@ -32,7 +32,8 @@ class CarEmail extends Mailable implements ShouldQueue
 Route::get('/dispatch', function (){
    dispatch( function (){
       logger('job dispatched');
-    // or use a job class 
+      // or use a job class 
+      event(CarJob::dispatch($car));
    });
 });
 ```
