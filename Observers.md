@@ -25,8 +25,12 @@ class PostObserver
   protected static function booted()
     {
         static::created(function ($car) {
+             // fire job 
              event(CarJob::dispatch($car));
-        //   event(new CarEvent($car));
+            // fire event
+            CarEvent::dispatch($car);
+            // or
+            event(new CarEvent($car));
         });
     }
 ```
