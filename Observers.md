@@ -20,6 +20,15 @@ class PostObserver
         parent::booted();
         self::observe(PostObserver::class);
     }
+
+  // or
+  protected static function booted()
+    {
+        static::created(function ($car) {
+             event(CarJob::dispatch($car));
+        //   event(new CarEvent($car));
+        });
+    }
 ```
 ### using listeners to consume the payload passed
 > EventServiceProvider
