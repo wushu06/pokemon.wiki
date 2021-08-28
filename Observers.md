@@ -42,6 +42,15 @@ class PostObserver
             PostListener::class
         ]
     ];
+
+  // or in boot function 
+       public function boot()
+    {
+        Event::listen(
+            PokemonEvent::class,
+            [PokemonListener::class, 'handle']
+        );
+    }
 ```
 > PostEvent
 ```
