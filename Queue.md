@@ -52,7 +52,14 @@ php artisan queue:table
 php artisan migrate
 ```
 
-
+### run the job in the background
+```
+php artisan queue:work &
+// 
+jobs -l
+// to log job 
+php artisan queue:work > storage/logs/jobs.log &
+```
 
 ### tips:
 
