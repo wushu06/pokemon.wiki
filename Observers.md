@@ -84,3 +84,47 @@ $this->events->dispatch('basket.stored', $payload )
 ### new way for event discovery
 - when `make:event Bar` then `make:listener Foo -e Bar` you can add to EventServiceProvider method `ShouldDiscoverEvents` and return true instead of registering your events in the $events array
 
+## Testing
+```
+<?php
+namespace Tests\Unit;
+
+use App\Events\CarEvent;
+use App\Models\Car;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Foundation\Testing\TestCase;
+use Tests\CreatesApplication;
+
+class CarTest extends TestCase
+{
+    use CreatesApplication;
+    use RefreshDatabase;
+
+    private $event;
+
+    /** @test */
+    public function it_can_fire_an_event()
+    {
+        Event::fake([
+            CarEvent::class
+        ]);
+        $car = Car::factory()->create();
+
+        $this->assertDatabaseHas('cars', ['id' => $car->id]);
+        Event::assertDispatched(CarEvent::class);
+    }
+    /** @test */
+    public function it_can_listen_to_an_event()
+    {
+        Event::fake([
+            CarEvent::class
+        ]);
+        $car = Car::factory()->create();
+        Event::assertDispatched(function (CarEvent $event) use ($car) {
+            return $event->car->id === $car->id;
+        });
+    }
+
+}
+```
